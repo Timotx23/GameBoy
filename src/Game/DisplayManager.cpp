@@ -1,11 +1,12 @@
 #include "DisplayManager.hpp"
 
-void DisplayManager::renderFrame(const std::vector<ObsticlePosition>& obstacle_vector,int scroll_x)
+void DisplayManager::renderFrame(const DrawState& draw_state,int scroll_x)
 {   
     display_game.clearBuffer();
     // Draw ground across the whole screen
     display_game.displayGround();
     // Draw obstacles
-    display_game.drawObstacle(obstacle_vector, scroll_x);
+    display_game.drawPlayer(draw_state);
+    display_game.drawObstacle(draw_state, scroll_x);
     display_game.sendBuffer();  
 }

@@ -13,7 +13,7 @@ void ObstacleManager::updateVisibleObstacles(int scroll_x)
             current_obstacles.end(),
             [scroll_x](const ObsticlePosition& obstacle)
             {
-                int screen_x = obstacle.pos_x - scroll_x;
+                int screen_x = obstacle.pos_x_back - scroll_x;
 
                 return screen_x + obstacle.groundElement.width <= 0;
             }
@@ -30,7 +30,7 @@ void ObstacleManager::updateVisibleObstacles(int scroll_x)
     {
         const ObsticlePosition& next_obstacle =future_obstacle_queue.front();
 
-        int screen_x =next_obstacle.pos_x - scroll_x;
+        int screen_x =next_obstacle.pos_x_back - scroll_x;
 
         // Next obstacle has not reached the screen yet
         if (screen_x >= 128)

@@ -1,16 +1,14 @@
 #pragma once
 #include "PlayerSpecs.hpp"
 #include "functional"
-#include <optional>
-#include <string>
-#include <utility>
+
 #include "ESP.hpp"
 
 struct PlayerState{
     const Player& player;
-    int player_pos_x_front = 1;
-    int player_pos_x_back = 25;
-    int player_pos_y = 61; //must be atleast 61 cuz floor= 60
+    int player_pos_x_left = 1;
+    int player_pos_x_right = 25;
+    int player_pos_y = 36; //must be atleast 61 cuz floor= 60
 };
 
 

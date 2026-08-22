@@ -5,7 +5,8 @@
 #include <queue>
 #include <functional>
 struct ObsticlePosition{
-    int pos_x = 0;
+    int pos_x_front = 0; //beginning and
+    int pos_x_back = 0;
     int pos_y = 60; //lowest lvl
     std::string name;
     GroundElement groundElement;

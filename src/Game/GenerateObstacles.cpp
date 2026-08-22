@@ -24,7 +24,7 @@ ObsticlePosition GenerateObstacles::generateObsticles(std::queue <ObsticlePositi
     
     
 
-    int x = 128;
+    int back_x = 128;
 
     if (!future_obsticle_queue.empty())
     {
@@ -32,17 +32,17 @@ ObsticlePosition GenerateObstacles::generateObsticles(std::queue <ObsticlePositi
 
         int gap = generateRandomNumber(MIN_GAP, MAX_GAP);
 
-        x =
-            last.pos_x +
-            last.groundElement.width +
-            gap;
+        back_x = last.pos_x_front + gap;
     }
+
+    
 
     int y = y_height - groundelement.height;
 
     ObsticlePosition obsticlePosition;
 
-    obsticlePosition.pos_x = x;
+    obsticlePosition.pos_x_back = back_x;
+    obsticlePosition.pos_x_front = back_x + groundelement.width;
     obsticlePosition.pos_y = y;
     obsticlePosition.name = name;
     obsticlePosition.groundElement = groundelement;

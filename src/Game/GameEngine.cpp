@@ -32,13 +32,16 @@ void GameEngine::runGame(bool game_running)
         // Get state for Player
         PlayerState player_state = user_input.getPlayerPosition();
         //Validate State for game ie check if player is still alive
-        bool state = state_manager.gameContinue(obstacles, player_state);
-        
-        if (!state){
-            game_running = false;
+        auto state = state_manager.gameContinue(obstacles, player_state);
+        if (state.has_value()){
+            DrawState renderState = state.value();
+            // Render state 
+            display_manager.renderFrame(renderState, static_cast<int>(update_world.getScrollX()));
         }
-        // Render state 
-        display_manager.renderFrame(obstacles, static_cast<int>(update_world.getScrollX()));
+        else{
+            game_running = false;
+        }   
+        
 
         // Work out how long this frame took
         int64_t frame_end = esp_timer_get_time();

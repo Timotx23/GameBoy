@@ -8,6 +8,7 @@
 #include <string>
 #include "DisplayItems.hpp"
 #include <vector>
+#include "StateManager.hpp"
 
 
 
@@ -22,9 +23,10 @@ class DisplayGame{
     public:
     void clearBuffer();
     void sendBuffer();
-    void drawObstacle(const std::vector<ObsticlePosition>& obstacle_vector, int );
+    void drawObstacle(const DrawState& draw_state, int );
     void displayPlayer() const;
     void displayGround() const;
+    void drawPlayer(const DrawState&);
     
     
     

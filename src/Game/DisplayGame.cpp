@@ -18,17 +18,16 @@ void DisplayGame::displayGround() const{
             ground.bitmap
         );
     }
-    
 }
 
-void DisplayGame::drawObstacle(const std::vector<ObsticlePosition>& obstacle_vector,int scroll_x){
-    for (const auto& obstacle : obstacle_vector)
-    {
-        const GroundElement& element =
-            obstacle.groundElement;
 
-        int screen_x =
-            obstacle.pos_x - scroll_x;
+void DisplayGame::drawObstacle(const DrawState& draw_state, int scroll_x){
+
+    for (const auto& obstacle : draw_state.obstacles)
+    {
+        const GroundElement& element = obstacle.groundElement;
+
+        int screen_x = obstacle.pos_x_back - scroll_x;
 
         if (screen_x + element.width <= 0)
             continue;
@@ -46,6 +45,23 @@ void DisplayGame::drawObstacle(const std::vector<ObsticlePosition>& obstacle_vec
         );
     }
 }
+
+
+void DisplayGame::drawPlayer(const DrawState& draw_state){
+
+    const PlayerState& player_state = draw_state.player;
+    const Player& player = player_state.player;
+
+    u8g2_DrawXBMP(
+        &PinSetup::u8g2,
+        player_state.player_pos_x_left,
+        player_state.player_pos_y,
+        player.player_width,
+        player.player_height,
+        player.player_bitmap
+    );
+}
+
 
 void DisplayGame::sendBuffer(){
     u8g2_SendBuffer(&PinSetup::u8g2);
