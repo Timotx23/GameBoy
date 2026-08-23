@@ -16,10 +16,6 @@ void UpdateWorld::setNewObstacles(float time, float elapsed_time){
 
 const std::vector<ObsticlePosition>& UpdateWorld::getObstaclesToDisplay() const {
     auto& current =  obstacle_manager.getCurrentObstacles();
-      ESP_LOGI(
-        "current_obstacles",
-        "Obstacle count: %d",static_cast<int>(current.size())
-        );
     return current;
 
 }

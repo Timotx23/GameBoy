@@ -16,7 +16,7 @@ struct PlayerState{
 class UserInput{
     private:
     bool is_jumping = false;
-    int set_jump_time = 300;
+    int set_jump_time = 900;
 
     int64_t jump_start_time = 0;
     public:

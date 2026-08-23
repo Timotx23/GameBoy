@@ -1,12 +1,8 @@
 #include "GenerateObstacles.hpp"
 
-int GenerateObstacles::generateRandomNumber(int min, int max){
-    std::mt19937 generator(rd());
-
-    std::uniform_int_distribution<int> distribution(min, max);
-
-    int random_number = distribution(generator);
-    return random_number;
+int GenerateObstacles::generateRandomNumber(int min, int max)
+{
+    return min + (esp_random() % (max - min + 1));
 }
 std::pair<std::string, GroundElement>GenerateObstacles::generateRandomObsticle(){
     auto max = DisplayableItemsMap::ground_map.size();

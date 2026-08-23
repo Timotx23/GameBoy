@@ -28,6 +28,13 @@ void DisplayGame::drawObstacle(const DrawState& draw_state, int scroll_x){
         const GroundElement& element = obstacle.groundElement;
 
         int screen_x = obstacle.pos_x_back - scroll_x;
+        ESP_LOGI(
+        "RENDER",
+        "world_x=%d scroll=%d screen_x=%d",
+        obstacle.pos_x_front,
+        scroll_x,
+        screen_x
+    );
 
         if (screen_x + element.width <= 0)
             continue;
@@ -63,6 +70,19 @@ void DisplayGame::drawPlayer(const DrawState& draw_state){
 }
 
 
-void DisplayGame::sendBuffer(){
+void DisplayGame::sendBuffer()
+{
+    ESP_LOGI(
+        "STACK",
+        "before send=%u",
+        (unsigned)uxTaskGetStackHighWaterMark(nullptr)
+    );
+
     u8g2_SendBuffer(&PinSetup::u8g2);
+
+    ESP_LOGI(
+        "STACK",
+        "after send=%u",
+        (unsigned)uxTaskGetStackHighWaterMark(nullptr)
+    );
 }
