@@ -9,7 +9,6 @@ class DisplayManager{
 
     public:
         void renderFrame(const DrawState& ,int );
-        //void renderFrame(const std::vector<ObsticlePosition>&,int );
         void manageObstacles();
         
         

@@ -27,3 +27,9 @@ void DisplayMessages::displayException(const std::string& text) const{
 void DisplayMessages::displaySpecs(const std::string& specs) const{
     displayText(specs);
 }
+void DisplayMessages::displayStartGame(){
+    displayText("Start Game");
+}
+void DisplayMessages::displayEndGame(){
+    displayText("Game Over");
+}

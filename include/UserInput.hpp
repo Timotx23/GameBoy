@@ -8,7 +8,7 @@ struct PlayerState{
     const Player& player;
     int player_pos_x_left = 1;
     int player_pos_x_right = 25;
-    int player_pos_y = 36; //must be atleast 61 cuz floor= 60
+    int player_pos_y = 36  ; //must be atleast 6-24 cuz floor= 60
 };
 
 

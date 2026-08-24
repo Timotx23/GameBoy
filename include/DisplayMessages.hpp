@@ -7,11 +7,14 @@
 #include <string>
 
 
+
 class DisplayMessages{
    
     public:
-    void setupDisplay();
+   
     void displayText(const std::string& txt) const;
     void displayException(const std::string& txt) const;
     void displaySpecs(const std::string& specs) const;
+    void displayStartGame();
+    void displayEndGame();
 };

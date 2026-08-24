@@ -1,5 +1,5 @@
 #pragma once
-
+#include "ObstacleMetaData.hpp"
 #include "GenerateObstacles.hpp"
 #include <queue>
 #include <vector>
@@ -13,19 +13,16 @@ private:
 
     std::queue<ObsticlePosition> future_obstacle_queue;
     std::vector<ObsticlePosition> current_obstacles;
-    std::vector<ObsticlePosition> visible_obstacles;
-
-    const int MIN_GAP = 24;
-    const int MAX_GAP = 60;
+    ObstacleDistances obstacle;
+    const int MIN_GAP = obstacle.obstacle_min_gap;
+    const int MAX_GAP = obstacle.obstacle_max_gap;
 
 public:
     void obstacleManager();
     void coordObstacleBuilding();
     void buildObsticalQueues();
 
-    ObsticlePosition getQueueValues(
-        std::queue<ObsticlePosition>& future_obstacle_queue
-    );
+    ObsticlePosition getQueueValues(std::queue<ObsticlePosition>& future_obstacle_queue);
 
     void FutureObstacleQueue();
     void updateVisibleObstacles(int);

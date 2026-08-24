@@ -6,7 +6,7 @@ const std::vector<ObsticlePosition>& GameEngine::getObstaclesFromUpdateWorld()co
    
 } 
 
-void GameEngine::runGame(bool game_running)
+void GameEngine::runGame(bool& game_running)
 {
     constexpr int64_t frame_time_us = 1000000 / 30;
     int64_t previous_time = esp_timer_get_time();

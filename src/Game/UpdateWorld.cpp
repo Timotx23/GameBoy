@@ -23,3 +23,4 @@ int UpdateWorld::getScrollX() const
 {
     return static_cast<int>(scroll_x);
 }
+

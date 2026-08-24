@@ -30,7 +30,7 @@ class GameEngine{
     void setObstacles();
     bool getStateStatus();
     void sendObstacletoDisplayManager();
-    void runGame(bool);
+    void runGame(bool&);
     float calculateDeltaTime();
 
 
@@ -39,8 +39,3 @@ class GameEngine{
 };
 
 
-/*
-screen dimensions:
-x: 0 to 127
-y: 0 to 39
-*/
