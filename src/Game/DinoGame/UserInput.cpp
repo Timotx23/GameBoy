@@ -1,4 +1,4 @@
-#include "UserInput.hpp"
+#include "Game/DinoGame/UserInput.hpp"
 
 
 bool UserInput::getUserInput(){
@@ -19,14 +19,39 @@ bool UserInput::isJumpTimeOver(){
     return false;
 }
 
-PlayerState UserInput::isJumping(){
-    
-    const Player& player_action =  evalPlayerAction("jumping");
+PlayerState UserInput::isJumping()
+{
+    const Player& player_action = evalPlayerAction("jumping");
     PlayerState player_state{player_action};
-    player_state.player_pos_y -= 20;
-    return player_state;
 
+    int64_t elapsed_ms =
+        (esp_timer_get_time() - jump_start_time) / 1000;
+
+    
+     
+
+    if (elapsed_ms < descent_start)
+    {
+        player_state.player_pos_y -= jump_height;
+    }
+    else
+    {
+        float descent_progress =
+            (elapsed_ms - descent_start) /
+            static_cast<float>(set_jump_time - descent_start);
+
+        int current_height =
+            static_cast<int>(
+                jump_height * (1.0f - descent_progress)
+            );
+
+        player_state.player_pos_y -= current_height;
+    }
+
+    return player_state;
 }
+
+
 PlayerState UserInput::isRunning(){
     const Player& player_action =  evalPlayerAction("running");
     PlayerState player_state{player_action};
@@ -67,4 +92,12 @@ PlayerState UserInput::setPlayerState(){
 PlayerState UserInput::getPlayerPosition(){
     return setPlayerState();
     
+}
+
+void UserInput::waitForUserInput()
+{
+    while (!getUserInput())
+    {
+        vTaskDelay(pdMS_TO_TICKS(10)); // -> blocking call for game start/ end
+    }
 }

@@ -1,8 +1,13 @@
-#include "UpdateWorld.hpp"
+#include "Game/DinoGame/UpdateWorld.hpp"
+
+
+void UpdateWorld::buildFutureObstacleQueue(){
+    obstacle_manager.FutureObstacleQueue();
+}
 
 float UpdateWorld::calculateGameSpeed(float elapsed_time){
    
-   return 30.0f + elapsed_time * 0.5f;
+   return 30.0f + elapsed_time * 0.7f; // was 0.5
    
 }
 

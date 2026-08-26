@@ -1,4 +1,4 @@
-#include "ObstacleManager.hpp"
+#include "Game/DinoGame/ObstacleManager.hpp"
 void ObstacleManager::coordObstacleBuilding()
 {
     FutureObstacleQueue();

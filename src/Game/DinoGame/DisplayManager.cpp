@@ -1,4 +1,4 @@
-#include "DisplayManager.hpp"
+#include "Game/DinoGame/DisplayManager.hpp"
 
 void DisplayManager::renderFrame(const DrawState& draw_state,int scroll_x)
 {   

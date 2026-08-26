@@ -1,4 +1,4 @@
-#include "GenerateObstacles.hpp"
+#include "Game/DinoGame/GenerateObstacles.hpp"
 
 int GenerateObstacles::generateRandomNumber(int min, int max)
 {

@@ -1,4 +1,4 @@
-#include "DisplayGame.hpp"
+#include "Game/DinoGame/DisplayGame.hpp"
 
 void DisplayGame::clearBuffer(){
     u8g2_ClearBuffer(&PinSetup::u8g2);

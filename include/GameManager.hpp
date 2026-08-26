@@ -1,24 +1,8 @@
 #pragma once
 #include "DisplayMessages.hpp"
-#include "GameEngine.hpp"
-#include "functional"
+#include "Game/DinoGame/GameEngine.hpp"
+#include "Game/DinoGame/UserInput.hpp"
 
-struct DisplayableMessages{
-    std::map< std::string, std::function<void(DisplayMessages&)>> displayable_messages = {
-        {
-            "Start",[](DisplayMessages& display_message){
-            display_message.displayStartGame();
-            }},
-        {
-            "End", [](DisplayMessages& display_message){
-            display_message.displayEndGame();
-            }
-        }
-        
-        
-    };
-
-};
 
 
 class GameManager{
@@ -26,11 +10,17 @@ class GameManager{
     GameEngine game_engine;
     DisplayableMessages displayale_message_map;
     DisplayMessages display_message;
+    bool game_running = true;
     public:
-    void displayMessage(std::string );
+    void displayMessage( );
     void runGame();
     void endGameMessage();
     void startGameMessage();
+    bool getGameStatus();
+    void displayMessageFromSystem(bool);
+    void checkUserAction();
+    void startGame();
+    
     
 
 };

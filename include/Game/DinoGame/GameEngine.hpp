@@ -32,6 +32,9 @@ class GameEngine{
     void sendObstacletoDisplayManager();
     void runGame(bool&);
     float calculateDeltaTime();
+    void buidFutureObstacles();
+    bool checkUserAction();
+    float getScore();
 
 
 

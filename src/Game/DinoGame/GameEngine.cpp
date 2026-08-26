@@ -1,4 +1,5 @@
-#include "GameEngine.hpp"
+#include "Game/DinoGame/GameEngine.hpp"
+
 
 
 const std::vector<ObsticlePosition>& GameEngine::getObstaclesFromUpdateWorld()const {
@@ -6,10 +7,12 @@ const std::vector<ObsticlePosition>& GameEngine::getObstaclesFromUpdateWorld()co
    
 } 
 
+
 void GameEngine::runGame(bool& game_running)
 {
     constexpr int64_t frame_time_us = 1000000 / 30;
     int64_t previous_time = esp_timer_get_time();
+    
 
     while (game_running)
     {
@@ -21,8 +24,7 @@ void GameEngine::runGame(bool& game_running)
 
         int64_t frame_start = esp_timer_get_time();
 
-        float delta_time =
-            (frame_start - previous_time) / 1000000.0f;
+        float delta_time = (frame_start - previous_time) / 1000000.0f;
 
         total_time += delta_time;
         previous_time = frame_start;
@@ -107,33 +109,3 @@ void GameEngine::runGame(bool& game_running)
     }
 }
 
-
-/*
-        // Update state
-        update_world.setNewObstacles(delta_time, total_time);
-        int screen_scroll = update_world.getScrollX();
-        // Get state for Player
-        PlayerState player_state = user_input.getPlayerPosition();
-       
-
-        // Get state for obstacles 
-        const auto& obstacles = update_world.getObstaclesToDisplay(); //vector
-
-        
-        
-        //Validate State for game ie check if player is still alive
-        auto state = state_manager.gameContinue(obstacles, player_state, screen_scroll);
-        if (state.has_value()){
-            DrawState renderState = state.value();
-            // Render state 
-            display_manager.renderFrame(renderState, screen_scroll);
-        }
-        else{
-            game_running = false;
-            ESP_LOGI(
-            "Game should end",
-           
-            );
-
-        }   
-        */
