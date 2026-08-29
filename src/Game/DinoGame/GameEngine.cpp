@@ -1,14 +1,19 @@
-#include "Game/DinoGame/GameEngine.hpp"
+#include "Game/DinoGame/DinoGameEngine.hpp"
 
+void DinoGameEngine::scoreTracker(){
+    fscore = score.getFinalScore(fscore);
+}
+FinalScore DinoGameEngine::getScoreTracker() const{
+    return fscore;
+}
 
-
-const std::vector<ObsticlePosition>& GameEngine::getObstaclesFromUpdateWorld()const {
+const std::vector<ObsticlePosition>& DinoGameEngine::getObstaclesFromUpdateWorld()const {
    return update_world.getObstaclesToDisplay();
    
 } 
 
 
-void GameEngine::runGame(bool& game_running)
+void DinoGameEngine::runGame(bool& game_running)
 {
     constexpr int64_t frame_time_us = 1000000 / 30;
     int64_t previous_time = esp_timer_get_time();
@@ -16,11 +21,7 @@ void GameEngine::runGame(bool& game_running)
 
     while (game_running)
     {
-        ESP_LOGI(
-            "STACK",
-            "start=%u",
-            (unsigned)uxTaskGetStackHighWaterMark(nullptr)
-        );
+        
 
         int64_t frame_start = esp_timer_get_time();
 
@@ -32,65 +33,40 @@ void GameEngine::runGame(bool& game_running)
 
         update_world.setNewObstacles(delta_time, total_time);
 
-        ESP_LOGI(
-            "STACK",
-            "after world=%u",
-            (unsigned)uxTaskGetStackHighWaterMark(nullptr)
-        );
+     
 
 
         int screen_scroll = update_world.getScrollX();
-
-        PlayerState player_state =
-            user_input.getPlayerPosition();
-
-        ESP_LOGI(
-            "STACK",
-            "after input=%u",
-            (unsigned)uxTaskGetStackHighWaterMark(nullptr)
-        );
+        float distance = screen_scroll;
 
 
-        const auto& obstacles =
-            update_world.getObstaclesToDisplay();
+        PlayerState player_state = user_input.getPlayerPosition();
 
 
-        auto state =
-            state_manager.gameContinue(
-                obstacles,
-                player_state,
-                screen_scroll
-            );
+        const auto& obstacles = update_world.getObstaclesToDisplay();
 
-        ESP_LOGI(
-            "STACK",
-            "after physics=%u",
-            (unsigned)uxTaskGetStackHighWaterMark(nullptr)
-        );
+
+        auto state = state_manager.gameContinue( obstacles, player_state, screen_scroll );
+
+        score.calculateScore(distance, total_time , fscore);
+        float current_score = fscore.score;
 
         DrawState renderState = state.draw_state;
+        //score.getFinalScore(fscore);
+        //scoreTracker();
         if (state.game_over)
         {
-           game_running = false;
-            // ESP_LOGI("Game should end",); 
+            game_running = false;
+            
+
         }
 
-        ESP_LOGI(
-                "STACK",
-                "before render=%u",
-                (unsigned)uxTaskGetStackHighWaterMark(nullptr)
-            );
+     
 
-            display_manager.renderFrame(
-                renderState,
-                screen_scroll
-            );
+            display_manager.renderFrame(renderState,screen_scroll, current_score);
+            
 
-            ESP_LOGI(
-                "STACK",
-                "after render=%u",
-                (unsigned)uxTaskGetStackHighWaterMark(nullptr)
-            );
+            
         
 
 

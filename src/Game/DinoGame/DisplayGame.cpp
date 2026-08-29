@@ -21,6 +21,30 @@ void DisplayGame::displayGround() const{
 }
 
 
+void DisplayGame::displayScore(float score) const
+{
+    u8g2_SetFont(
+        &PinSetup::u8g2,
+        u8g2_font_6x10_tf
+    );
+
+    int display_score = static_cast<int>(score);
+
+    std::string score_text = std::to_string(display_score);
+
+    int text_width = u8g2_GetStrWidth(
+        &PinSetup::u8g2,
+        score_text.c_str()
+    );
+
+    u8g2_DrawStr(
+        &PinSetup::u8g2,
+        128 - text_width - 2,
+        10,
+        score_text.c_str()
+    );
+}
+
 void DisplayGame::drawObstacle(const DrawState& draw_state, int scroll_x){
 
     for (const auto& obstacle : draw_state.obstacles)
@@ -28,13 +52,7 @@ void DisplayGame::drawObstacle(const DrawState& draw_state, int scroll_x){
         const GroundElement& element = obstacle.groundElement;
 
         int screen_x = obstacle.pos_x_back - scroll_x;
-        ESP_LOGI(
-        "RENDER",
-        "world_x=%d scroll=%d screen_x=%d",
-        obstacle.pos_x_front,
-        scroll_x,
-        screen_x
-    );
+   
 
         if (screen_x + element.width <= 0)
             continue;

@@ -1,26 +1,22 @@
 #pragma once
-#include "DisplayMessages.hpp"
-#include "Game/DinoGame/GameEngine.hpp"
-#include "Game/DinoGame/UserInput.hpp"
+#include "Game/GameCoordinator.hpp"
+#include "Game/restartGame.hpp"
+#include "Game/startGame.hpp"
+
+
 
 
 
 class GameManager{
     private:
-    GameEngine game_engine;
-    DisplayableMessages displayale_message_map;
+    StartGame start_game;
+    RestartGame restart_game;
+    GameCoordinator game_coordinator;
     DisplayMessages display_message;
-    bool game_running = true;
+    bool game_running = false;
     public:
-    void displayMessage( );
-    void runGame();
-    void endGameMessage();
-    void startGameMessage();
+    void gameSetup(std::string);
+    void gameEnd();
+    void runGame(std::string );
     bool getGameStatus();
-    void displayMessageFromSystem(bool);
-    void checkUserAction();
-    void startGame();
-    
-    
-
 };

@@ -13,6 +13,6 @@ extern "C" void app_main()
     while (true)
     {
         system.runSystem();
-        //vTaskDelay(pdMS_TO_TICKS(1000));
+        
     }
 }

@@ -10,18 +10,18 @@
 
 
 
+
 class DisplayMessages{
    
     public:
    
-    void displayText(const std::string& txt, const std::string&) const;
-    //void displayException(const std::string& txt) const;
-   
+    void displayText(const std::string& txt, const std::string&, const std::vector<float>& ) const;
     void displayStartGame();
     void optionToRestart();
-    void displayEndGame();
+    void displayEndGame(std::vector<float>);
 };
 
+/*
 struct DisplayableMessages{
     std::map< bool, std::function<void(DisplayMessages&)>> displayable_messages = {
         {
@@ -38,3 +38,5 @@ struct DisplayableMessages{
     };
 
 };
+
+*/

@@ -24,8 +24,9 @@ class DisplayGame{
     void clearBuffer();
     void sendBuffer();
     void drawObstacle(const DrawState& draw_state, int );
-    void displayPlayer() const;
+    
     void displayGround() const;
+    void displayScore(float) const;
     void drawPlayer(const DrawState&);
     
     

@@ -1,57 +1,38 @@
 #include "GameManager.hpp"
 
-void GameManager::displayMessage(){
-   
-    displayale_message_map.displayable_messages.at(game_running)(display_message);
-}
-void GameManager::displayMessageFromSystem(bool message){
-   
-    displayale_message_map.displayable_messages.at(message)(display_message);
-}
+/*
+    Start game
+    Manage the game
+    Get passed a selected game to run
+*/
 
-void GameManager::checkUserAction(){
-    while (!UserInput::getUserInput()){
-        game_running = false;
-    }
-   
-    game_running = true;
-      
-}
 
-void GameManager::endGameMessage(){
-    
-    displayMessage();
-    checkUserAction();
-    esp_restart();
-}
-void GameManager::startGameMessage(){
-    //add a timer or something so game can load
-    checkUserAction();
-    displayMessage();
-
-}
 bool GameManager::getGameStatus(){
     return game_running;
 }
 
-void GameManager::runGame(){
-    /*
-    */
-    startGame();
-
-    while(game_running){
-        game_engine.runGame(game_running);
-        
-    }
-    endGameMessage(); 
-
-
+void GameManager::gameSetup(std::string game_to_run){
+    //start the game
+    if(start_game.startGame(display_message )){
+        game_running = true;
+        game_coordinator.setupGame(game_to_run, game_running);
+        //game_coordinator.setGameState(game_running);  
+    } 
     
+}
+void GameManager::gameEnd(){
+
+    if (restart_game.restartGame(display_message, game_coordinator )){
+        game_running = false;
+    };
     
+
+}
+
+void GameManager::runGame(std::string game_to_run){ // get passed a function of which game to run 
+    gameSetup(game_to_run);
+    game_coordinator.runGame();
+    gameEnd();   
 }
 
 
-void GameManager::startGame(){
-    startGameMessage();
-     
-}

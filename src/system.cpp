@@ -8,16 +8,11 @@ void System::systemSetup(){
 
 
 void System::runGame(){
-    while (gameManager.getGameStatus()){
-        gameManager.runGame();
-    }
-    
-    
- 
+        gameManager.runGame("dino_jump");
 }
 
 void System::runSystem(){
-    gameManager.runGame();
+    gameManager.runGame("dino_jump");
 }
 
 
