@@ -7,7 +7,7 @@ void UpdateWorld::buildFutureObstacleQueue(){
 
 float UpdateWorld::calculateGameSpeed(float elapsed_time){
    
-   return 30.0f + elapsed_time * 0.7f; // was 0.5
+   return 40.0f + elapsed_time * 0.6f; // was 0.5
    
 }
 

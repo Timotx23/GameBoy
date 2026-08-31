@@ -12,6 +12,6 @@ class RestartGame{
     public:
         void restartGameMessage(DisplayMessages& message, FinalScore&  );
         bool checkUserAction();
-        void resetGame();
+        void resetGame(GameCoordinator&);
         bool restartGame( DisplayMessages&, GameCoordinator& );
 };

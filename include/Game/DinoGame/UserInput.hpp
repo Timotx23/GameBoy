@@ -16,8 +16,8 @@ struct PlayerState{
 class UserInput{
     private:
     bool is_jumping = false;
-    const int set_jump_time = 900;
-    const int descent_start = 750;
+    const int set_jump_time = 700;
+    const int descent_start = 550;
     const int jump_height = 20;
 
     int64_t jump_start_time = 0;

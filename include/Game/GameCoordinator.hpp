@@ -9,7 +9,7 @@ class GameCoordinator{
     private:
         GameSelectionManager game_selection_manager;
         //DinoGameEngine dino_game_engine;
-        IGameEngine* game_engine = nullptr;
+        std::unique_ptr<IGameEngine> game_engine;
         bool game_running;
     public:
         FinalScore getScore();
@@ -17,6 +17,7 @@ class GameCoordinator{
         void setupGame(const std::string&,bool& );
         void setGameState(bool&);
         void runGame();
+        void reset();
     
         
 

@@ -7,9 +7,10 @@ void RestartGame::restartGameMessage(DisplayMessages& message, FinalScore& score
 bool RestartGame::checkUserAction(){
     return UserAction::getUserInput();
 }
-void RestartGame::resetGame(){
+void RestartGame::resetGame(GameCoordinator& game_coordinator){
     //in future build a real reset function not improvised shit like this
-    esp_restart(); // this is causing the bug with the double clicking
+    game_coordinator.reset();
+    //esp_restart(); // this is causing the bug with the double clicking
 }
 bool RestartGame::restartGame(DisplayMessages& message, GameCoordinator& game_coordinator){
     FinalScore score =  game_coordinator.getScore(); 
@@ -20,7 +21,7 @@ bool RestartGame::restartGame(DisplayMessages& message, GameCoordinator& game_co
         vTaskDelay(pdMS_TO_TICKS(10));
     }
     
-    resetGame();
+    resetGame(game_coordinator);
     return true;
 }
 

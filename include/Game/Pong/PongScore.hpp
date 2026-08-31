@@ -1,7 +1,7 @@
 #pragma once
-#include "ScoreMetaData.hpp"
-#include "esp_log.h"
-class Score{
+
+#include "Game/FinalScore.hpp"
+class PongScore{
     private:
     FinalScore final_score;
     
@@ -11,11 +11,11 @@ class Score{
 
 
     public:
-    float getCurrentScore();
+    //float getCurrentScore();
     float calculateScore(float&, float&, FinalScore&);
     float timeMultiplyer(float);
-    void setFinalScore();
-    FinalScore getFinalScore(FinalScore&) const;
+    //void setFinalScore();
+    //FinalScore getFinalScore(FinalScore&) const;
 
     
 };

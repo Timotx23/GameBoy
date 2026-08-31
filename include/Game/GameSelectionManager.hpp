@@ -1,17 +1,19 @@
 #pragma once
 
 #include "DinoGame/DinoGameEngine.hpp"
+#include "Pong/PongGameEngine.hpp"
 #include "IGameEngines.hpp"
 
+
+#include <memory>
+
 enum class GameType {
-    DinoJump
+    DinoJump,
+    Pong
 };
 
-class GameSelectionManager {
-private:
-    DinoGameEngine dino_game_engine;
-    IGameEngine* selected_engine = nullptr;
 
+class GameSelectionManager {
 public:
-    IGameEngine* getGameEngine(GameType game);
+    std::unique_ptr<IGameEngine> getGameEngine(GameType game);
 };

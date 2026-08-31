@@ -1,12 +1,16 @@
 #include "Game/GameSelectionManager.hpp"
 
-IGameEngine* GameSelectionManager::getGameEngine(GameType game)
+std::unique_ptr<IGameEngine>
+GameSelectionManager::getGameEngine(GameType game)
 {
     switch (game) {
+
         case GameType::DinoJump:
-            selected_engine = &dino_game_engine;
-            break;
+            return std::make_unique<DinoGameEngine>();
+
+        case GameType::Pong:
+            return std::make_unique<PongGameEngine>();
     }
 
-    return selected_engine;
+    return nullptr;
 }

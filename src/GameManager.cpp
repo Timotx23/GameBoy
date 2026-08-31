@@ -31,6 +31,7 @@ void GameManager::gameEnd(){
 
 void GameManager::runGame(std::string game_to_run){ // get passed a function of which game to run 
     gameSetup(game_to_run);
+     ESP_LOGI("GameManager", "game_running = %d", game_running); // 1 == true
     game_coordinator.runGame();
     gameEnd();   
 }

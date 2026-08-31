@@ -1,4 +1,5 @@
 #pragma once
+
 struct FinalScore{
     float time; 
     float distance;
