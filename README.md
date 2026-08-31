@@ -1,2 +1,2 @@
-# Dino-Game-
-This is my attempt at rebuilding the chrome dino game as a project on an esp 32 and a monitor
+# Gameboy-
+This is a repo where I attempt to build an esp 32 gemboy that allows you to play multiple games
